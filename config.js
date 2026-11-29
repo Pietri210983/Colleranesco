@@ -1,2 +1,2 @@
-/* Incolla qui l'App ID di OneSignal al posto del testo tra virgolette. */
-const ONESIGNAL_APP_ID="INCOLLA-QUI-APP-ID";
+/* App ID di OneSignal */
+const ONESIGNAL_APP_ID="19768840-9156-4ba5-a62b-27a4c4a994ce";
