@@ -1,0 +1,13 @@
+# MESSAGGI DEL PUNTO DI RITROVO
+# Ogni messaggio è un blocco, separato dagli altri da una riga con tre trattini (---).
+# DATA: il giorno in cui compare (anno-mese-giorno). TIPO: lunedi oppure venerdi.
+# TESTO: si può ripetere, un paragrafo per riga (massimo due).
+# Per aggiungere un messaggio, incolla un nuovo blocco in fondo.
+
+DATA: 2026-11-29
+TIPO: lunedi
+TITOLO: Si sale
+TESTO: Due rampe di scale, un passo alla volta.
+TESTO: Se incontri una persona mentre sali, rallenta di due gradini. Bastano per sentire come sta.
+DOMANDA: Con quale passo vuoi salire questa settimana?
+---
