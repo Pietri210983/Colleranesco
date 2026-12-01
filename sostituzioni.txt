@@ -1,0 +1,15 @@
+# SOSTITUZIONI
+# Ogni sostituzione è un blocco, separato dagli altri da una riga con tre trattini (---).
+# Scrivi solo i cognomi e la classe. NON scrivere i motivi delle assenze.
+# DATA: anno-mese-giorno.  ORA: facoltativa (es. 3ª ora oppure 10:00-12:00).
+# CLASSE: facoltativa.  ASSENTE: chi è assente.  SOSTITUISCE: chi lo sostituisce.
+# NOTA: facoltativa.
+# Le sostituzioni con data passata non vengono più mostrate.
+#
+# Esempio (togli il # davanti a ogni riga per usarlo):
+# DATA: 2026-12-01
+# ORA: 3ª ora
+# CLASSE: 2U
+# ASSENTE: Rossi
+# SOSTITUISCE: Bianchi
+# ---

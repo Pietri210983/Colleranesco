@@ -1,0 +1,13 @@
+# COSE DA FARE
+# Ogni appuntamento è un blocco, separato dagli altri da una riga con tre trattini (---).
+# DATA: anno-mese-giorno.  TITOLO: il nome.  NOTA: facoltativa (ora, luogo...).
+# FATTO: sì  -> lo cancella con una linea per tutte le persone. Senza questa riga,
+# ognuno può segnarlo come fatto dal proprio telefono.
+# Per aggiungerne uno, incolla un nuovo blocco in fondo.
+
+DATA: 2026-12-03
+TITOLO: Flashmob
+---
+DATA: 2026-12-16
+TITOLO: Colloqui
+---
