@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Colleranesco">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="config.js"></script>
+<script src="pranzo-config.js"></script>
 <style>
 :root{
   --bg:#EEF3F6; --surface:#FFFFFF; --ink:#1B2430; --muted:#566475; --line:#D3DDE5;
@@ -70,7 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .keep .mine{background:var(--sea-soft);border-radius:8px;padding:10px 12px}
 .app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
-.tabs div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tabs div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .tab{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;font-size:12px;color:var(--muted);min-height:54px;border-radius:10px}
 .tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-current="page"]{color:var(--sea);font-weight:700;background:var(--sea-soft)}
@@ -93,6 +94,25 @@ h2.sec{font-family:var(--serif);font-size:28px;line-height:1.15;margin:14px 0 4p
 .add{display:flex;gap:8px;margin-top:12px}
 .add input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;min-height:46px}
 .empty{color:var(--muted);margin:0 0 4px}
+.pr-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pr-h h3{margin:0!important}
+.pr-n{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}
+.pr-n b{font-family:var(--serif);font-size:46px;line-height:1}
+.pr-n span{color:var(--muted)}
+.lab{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.names{list-style:none}
+.names li{padding:8px 0;border-top:1px solid var(--line);font-size:18px}
+.names li:first-child{border-top:0}
+.hint{font-size:14px;color:var(--muted)}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:8px 16px;font-size:14px;min-height:40px}
+.pill[disabled]{opacity:.45}
+.keep label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.keep input[type=number],.keep input[type=password],.keep textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;min-height:46px}
+.keep textarea{min-height:120px;resize:vertical}
+.err{color:#B3261E;font-weight:700;margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.num{background:var(--note);color:var(--note-ink);border-radius:20px;padding:6px 14px;font-weight:800;font-size:20px;font-family:var(--serif)}
+.keep input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;min-height:46px}
 .ver{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
 .todo ul{list-style:none}
 .td{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:60px}
@@ -143,7 +163,7 @@ details .in .q{font-family:var(--serif);font-size:17px;border-left:4px solid var
     </div>
   </header>
   <main id="main"></main>
-  <p class="ver">Versione 4</p>
+  <p class="ver">Versione 5</p>
 </div>
 
 <nav class="tabs" aria-label="Sezioni"><div id="tabs"></div></nav>
@@ -232,22 +252,23 @@ function school(down){
 
 /* ---------- sezioni: cose da fare e sostituzioni ---------- */
 let TAB="home",TODO=[],TODO_STATE="loading",SUBS=[],SUBS_STATE="loading";
-const HASHES={"":"home","#sostituzioni":"sost","#cose-da-fare":"todo"};
+const HASHES={"":"home","#sostituzioni":"sost","#cose-da-fare":"todo","#pranzo":"pranzo"};
 function tabFromHash(){return HASHES[location.hash]||"home";}
 const NAV_ICONS={
   home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>',
   sost:'<path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/>',
+  pranzo:'<path d="M7 3v7a2 2 0 0 0 4 0V3"/><path d="M9 3v18"/><path d="M17 3c-2 1.5-3 4-3 7h3v11"/>',
   todo:'<path d="M4 7l2 2 3-3"/><path d="M4 17l2 2 3-3"/><path d="M12 8h8"/><path d="M12 18h8"/>'
 };
 function renderTabs(){
-  const T=[["home","Messaggio"],["sost","Sostituzioni"],["todo","Cose da fare"]];
+  const T=[["home","Messaggio"],["sost","Sostituzioni"],["todo","Cose da fare"],["pranzo","Pranzo"]];
   $("#tabs").innerHTML=T.map(t=>`<button class="tab" data-tab="${t[0]}" ${TAB===t[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[t[0]]}</svg>${t[1]}</button>`).join("");
 }
 function go(tab){
   TAB=tab;
-  const h=tab==="sost"?"#sostituzioni":tab==="todo"?"#cose-da-fare":"";
+  const h=tab==="sost"?"#sostituzioni":tab==="todo"?"#cose-da-fare":tab==="pranzo"?"#pranzo":"";
   try{history.replaceState(null,"",location.pathname+location.search+h);}catch(e){}
-  render();window.scrollTo(0,0);
+  render();window.scrollTo(0,0);if(tab==="pranzo"&&PR.state==="ok"&&!PR.edit)loadPranzo(true);
 }
 function parseBlocks(txt,map){
   return txt.split(/^---\s*$/m).map(block=>{
@@ -368,6 +389,117 @@ function viewSost(){
   $("#main").innerHTML=h;
 }
 
+/* ---------- pranzo (archivio Supabase protetto da un codice): solo numeri, mai nomi ---------- */
+const SUPA_URL=(typeof SUPABASE_URL==="string")?SUPABASE_URL:"";
+const SUPA_KEY=(typeof SUPABASE_KEY==="string")?SUPABASE_KEY:"";
+const PRANZO_ON=/^https:\/\//.test(SUPA_URL)&&SUPA_KEY.length>20&&SUPA_KEY.indexOf("INCOLLA")!==0;
+let PR={state:"idle",rows:{},visible:true,edit:null,msg:""};
+const getCode=()=>{try{return localStorage.getItem("pranzo-codice")||"";}catch(e){return "";}};
+const setCode=c=>{try{if(c)localStorage.setItem("pranzo-codice",c);else localStorage.removeItem("pranzo-codice");}catch(e){}};
+const beforeTwo=()=>new Date().getHours()<14;
+const isWeekend=()=>{const d=new Date().getDay();return d===0||d===6;};
+async function rpc(fn,body){
+  const headers={"Content-Type":"application/json","apikey":SUPA_KEY};
+  if(SUPA_KEY.indexOf("eyJ")===0)headers["Authorization"]="Bearer "+SUPA_KEY;
+  const r=await fetch(SUPA_URL.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:headers,body:JSON.stringify(body)});
+  const txt=await r.text();let j=null;try{j=JSON.parse(txt);}catch(e){}
+  if(!r.ok){const e=new Error((j&&j.message)||("http "+r.status));e.msg=(j&&j.message)||"";throw e;}
+  return j;
+}
+async function loadPranzo(silent){
+  const code=getCode();
+  if(!PRANZO_ON){PR.state="off";render();return;}
+  if(!code){PR.state="locked";render();return;}
+  if(!silent){PR.state="loading";render();}
+  try{
+    const rows=await rpc("leggi_pranzo",{p_codice:code});
+    PR.rows={};(rows||[]).forEach(r=>{PR.rows[r.classe]=r;});
+    PR.visible=(rows&&rows.length)?rows[0].elenco_visibile!==false:beforeTwo();
+    PR.state="ok";
+  }catch(e){
+    if((e.msg||"").indexOf("codice_errato")>=0){setCode("");PR.state="locked";PR.msg="Codice non corretto.";}
+    else PR.state="error";
+  }
+  render();
+}
+async function submitCode(){
+  const el=$("#prCode"),v=((el&&el.value)||"").trim();
+  if(!v)return;
+  setCode(v);PR.msg="";await loadPranzo();
+}
+function parseNums(v){
+  const set={};(String(v||"").match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=40).forEach(n=>{set[n]=1;});
+  return Object.keys(set).map(Number).sort((a,b)=>a-b);
+}
+async function savePranzo(c){
+  const raw=(($("#prList")||{}).value)||"";
+  if(/[A-Za-zÀ-ÿ]/.test(raw)){toast("Scrivi solo i numeri dell'elenco, non i nomi.");return;}
+  const nums=parseNums(raw);
+  let n=parseInt(($("#prN")||{}).value,10);
+  if(isNaN(n))n=nums.length;
+  if(n<0||n>40){toast("Il numero degli assenti deve essere da 0 a 40.");return;}
+  if(nums.length&&n!==nums.length){toast("Hai scritto "+n+" assenti ma "+nums.length+" numeri. Controlla.");return;}
+  try{
+    await rpc("salva_pranzo",{p_codice:getCode(),p_classe:c,p_numero:n,p_elenco:nums.join(",")});
+    PR.edit=null;toast("Salvato.");
+  }catch(e){
+    const m=e.msg||"";
+    if(m.indexOf("orario_chiuso")>=0){toast("Dopo le 14:00 non si può più modificare.");PR.edit=null;}
+    else if(m.indexOf("giorno_non_valido")>=0){toast("Nel fine settimana non c'è pranzo.");PR.edit=null;}
+    else if(m.indexOf("elenco_non_valido")>=0){toast("Scrivi solo numeri separati da virgola.");return;}
+    else if(m.indexOf("codice_errato")>=0){setCode("");PR.state="locked";PR.msg="Codice non corretto.";}
+    else{toast("Salvataggio non riuscito. Riprova.");return;}
+  }
+  await loadPranzo(true);
+}
+function prClass(c){
+  const r=PR.rows[c],canEdit=!isWeekend()&&beforeTwo();
+  if(PR.edit===c){
+    const cur=r&&PR.visible?r.elenco||"":"";
+    return `<section class="keep"><div class="pr-h"><h3>Classe ${c}</h3></div>
+      <label for="prN">Numero bambini assenti</label>
+      <input id="prN" type="number" inputmode="numeric" min="0" max="40" value="${r?r.numero:""}">
+      <label for="prList">Bambino (numero sull'elenco)</label>
+      <input id="prList" type="text" inputmode="numeric" placeholder="Es. 2, 5, 13" value="${esc(cur.split(",").filter(Boolean).join(", "))}" autocomplete="off">
+      <p class="hint" style="margin-top:6px">Scrivi solo i numeri dell'elenco, separati da virgola. Mai i nomi. I numeri spariscono alle 14:00.</p>
+      <div class="acts"><button class="btn" data-act="prsave" data-c="${c}">Salva</button><button class="btn alt" data-act="prcancel">Annulla</button></div></section>`;
+  }
+  let body="";
+  if(!r)body=`<p class="hint">Non ancora inserito per oggi.</p>`;
+  else{
+    body=`<div class="pr-n"><b>${r.numero}</b><span>${r.numero===1?"bambino assente":"bambini assenti"}</span></div>`;
+    const nums=(r.elenco||"").split(",").filter(Boolean);
+    if(!PR.visible)body+=`<p class="hint">I numeri non sono più visibili dopo le 14:00.</p>`;
+    else if(nums.length)body+=`<div class="lab">Bambino (numero sull'elenco)</div><div class="chips">${nums.map(n=>`<span class="num">${esc(n)}º</span>`).join("")}</div>`;
+    else if(r.numero>0)body+=`<p class="hint">Numeri non indicati.</p>`;
+    const t=new Date(r.aggiornato);
+    if(!isNaN(t))body+=`<p class="hint" style="margin-top:10px">Aggiornato alle ${t.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}</p>`;
+  }
+  return `<section class="keep"><div class="pr-h"><h3>Classe ${c}</h3><button class="pill" data-act="pre" data-c="${c}" ${canEdit?"":"disabled"}>${r?"Modifica":"Inserisci"}</button></div>${body}</section>`;
+}
+function viewPranzo(){
+  const keepN=$("#prN")?$("#prN").value:null,keepL=$("#prList")?$("#prList").value:null;
+  let h=`<h2 class="sec">Pranzo</h2>`;
+  if(!PRANZO_ON)h+=`<div class="keep"><p>Questa sezione non è ancora attiva.</p></div>`;
+  else if(PR.state==="locked"||(PR.state==="idle"&&!getCode())){
+    h+=`<p class="lead">Per entrare serve il codice che hai ricevuto. Lo scrivi una volta sola su questo telefono.</p><section class="keep"><label for="prCode">Codice di accesso</label><input id="prCode" type="password" autocomplete="off" autocapitalize="off" autocorrect="off">${PR.msg?`<p class="err">${esc(PR.msg)}</p>`:""}<div class="acts"><button class="btn" data-act="prcode">Entra</button></div></section>`;
+  }
+  else if(PR.state==="loading"||PR.state==="idle")h+=`<p class="lead">Un attimo…</p>`;
+  else if(PR.state==="error")h+=`<div class="keep"><p>Non riesco a collegarmi. Controlla la connessione e riprova.</p><div class="acts"><button class="btn" data-act="prretry">Riprova</button></div></div>`;
+  else{
+    h+=`<p class="lead">${esc(dayLabel(todayStr()))}. Gli assenti a pranzo, con il numero dell'elenco. I numeri spariscono alle 14:00.</p>`;
+    if(isWeekend())h+=`<div class="keep"><p>Nel fine settimana non c'è pranzo.</p></div>`;
+    else h+=prClass("1U")+prClass("2U");
+    h+=`<p class="hint" style="text-align:center;margin-top:10px"><button class="pill" data-act="prexit">Esci da questa sezione</button></p>`;
+  }
+  $("#main").innerHTML=h;
+  const a=$("#prN"),b=$("#prList");
+  if(a&&keepN!==null)a.value=keepN;
+  if(b&&keepL!==null)b.value=keepL;
+}
+setInterval(()=>{if(TAB==="pranzo"&&PR.state==="ok"&&!PR.edit&&!document.hidden)loadPranzo(true);},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&TAB==="pranzo"&&PR.state==="ok"&&!PR.edit)loadPranzo(true);});
+
 /* ---------- avvisi (OneSignal) ---------- */
 const APP_ID=(typeof ONESIGNAL_APP_ID==="string")?ONESIGNAL_APP_ID:"";
 const PUSH_ON=APP_ID.length>10&&APP_ID.indexOf("INCOLLA")!==0;
@@ -443,14 +575,15 @@ function viewHome(){
    (old.length?`<h3 class="sub">Messaggi precedenti</h3>`+old.map(m=>`<details><summary><b>${esc(m.title)}</b><span>${m.type==="lun"?"Lunedì":"Venerdì"}</span></summary><div class="in">${m.body.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="q">${esc(m.q)}</div></div></details>`).join(""):"");
 }
 function render(){
-  if(TAB==="sost")viewSost();else if(TAB==="todo")viewTodo();else viewHome();
+  if(TAB==="sost")viewSost();else if(TAB==="todo")viewTodo();else if(TAB==="pranzo")viewPranzo();else viewHome();
   renderTabs();
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");
-  if(!b)return;if(b.dataset.tab){go(b.dataset.tab);return;}if(b.dataset.act==="install")doInstall();else if(b.dataset.act==="notif")enablePush();else if(b.dataset.act==="todo")toggleTodo(+b.dataset.i);else if(b.dataset.act==="mt")toggleMine(+b.dataset.id);else if(b.dataset.act==="md")delMine(+b.dataset.id);else if(b.dataset.act==="ma")addMine();
+  if(!b)return;if(b.dataset.tab){go(b.dataset.tab);return;}if(b.dataset.act==="install")doInstall();else if(b.dataset.act==="notif")enablePush();else if(b.dataset.act==="todo")toggleTodo(+b.dataset.i);else if(b.dataset.act==="mt")toggleMine(+b.dataset.id);else if(b.dataset.act==="md")delMine(+b.dataset.id);else if(b.dataset.act==="ma")addMine();else if(b.dataset.act==="prcode")submitCode();else if(b.dataset.act==="pre"){PR.edit=b.dataset.c;render();}else if(b.dataset.act==="prcancel"){PR.edit=null;render();}else if(b.dataset.act==="prsave")savePranzo(b.dataset.c);else if(b.dataset.act==="prretry")loadPranzo();else if(b.dataset.act==="prexit"){setCode("");PR.state="locked";PR.msg="";render();}
 });
 loadMine();
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="prCode"){e.preventDefault();submitCode();}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="newTodo"){e.preventDefault();addMine();}});
 TAB=tabFromHash();
 window.addEventListener("hashchange",()=>{TAB=tabFromHash();render();});
@@ -458,6 +591,7 @@ render();
 loadMessages();
 loadTodo();
 loadSost();
+if(PRANZO_ON&&getCode())loadPranzo();
 fitLogo();
 /* la scritta del titolo si adatta alla larghezza, qualunque carattere abbia il telefono */
 function fitLogo(){
