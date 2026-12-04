@@ -11,3 +11,10 @@ TESTO: Due rampe di scale, un passo alla volta.
 TESTO: Se incontri una persona mentre sali, rallenta di due gradini. Bastano per sentire come sta.
 DOMANDA: Con quale passo vuoi salire questa settimana?
 ---
+DATA: 2026-12-04
+TIPO: venerdi
+TITOLO: Si scende, piano
+TESTO: Ultima rampa. Questa settimana qualcosa è andato bene, anche se non l'hai detto.
+TESTO: Scendendo, non portarti dietro tutto. Una cosa sola, quella che ti ha fatto sorridere.
+DOMANDA: Qual è la piccola cosa che ti porti a casa?
+---
