@@ -18,3 +18,10 @@ TESTO: Ultima rampa. Questa settimana qualcosa è andato bene, anche se non l'ha
 TESTO: Scendendo, non portarti dietro tutto. Una cosa sola, quella che ti ha fatto sorridere.
 DOMANDA: Qual è la piccola cosa che ti porti a casa?
 ---
+DATA: 2026-12-11
+TIPO: venerdi
+TITOLO: Mani libere
+TESTO: Le scale si scendono meglio con una mano libera per il corrimano. Con le borse piene diventa difficile, e si guarda meno dove si mette il piede.
+TESTO: Il weekend serve a questo: posare qualcosa, così la mano torna libera.
+DOMANDA: Cosa puoi posare questo weekend per avere una mano libera?
+---
