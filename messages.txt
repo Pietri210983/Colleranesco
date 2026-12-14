@@ -25,3 +25,10 @@ TESTO: Le scale si scendono meglio con una mano libera per il corrimano. Con le 
 TESTO: Il weekend serve a questo: posare qualcosa, così la mano torna libera.
 DOMANDA: Cosa puoi posare questo weekend per avere una mano libera?
 ---
+DATA: 2026-12-14
+TIPO: lunedi
+TITOLO: Un metro da terra
+TESTO: La mattina un bambino entra a scuola con uno zaino quasi più grande di lui. Da un metro di altezza vede ginocchia, maniglie alte e adulti che parlano sopra la sua testa.
+TESTO: Questa settimana, all'ingresso, abbassati alla sua altezza e guardalo negli occhi prima di dire qualsiasi cosa.
+DOMANDA: Cosa cambia, per un bambino, se il primo sguardo della giornata è alla sua altezza?
+---
